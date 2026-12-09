@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EdgeMed V // 23CIT73 AI Edge Computing Case Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&family=Spline+Sans+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#workbench-heading" class="skip-link visually-hidden">Skip to Edge AI Case Studies</a>
+
+  <!-- Top Telemetry Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-slope-mark" aria-hidden="true"></span>
+        <span class="brand-title">EDGEMED<span class="brand-sep">//</span>MOD.V</span>
+        <span class="course-chip">23CIT73</span>
+      </div>
+
+      <div class="server-pill" id="edge-runtime-badge" title="Runtime execution mode">
+        <span class="pulse-dot" id="runtime-dot" aria-hidden="true"></span>
+        <span id="runtime-label">BROWSER EDGE RUNTIME</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button type="button" class="btn-slope btn-stream" id="btn-toggle-stream" aria-pressed="true">
+          <span class="stream-glyph" aria-hidden="true">●</span>
+          <span id="stream-btn-text">LIVE STREAM: ON</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO BAND WITH GRAPHIC SLOPES -->
+    <section class="hero-band">
+      <div class="hero-bg-slopes" aria-hidden="true">
+        <svg viewBox="0 0 1440 320" preserveAspectRatio="none" class="hero-svg-slopes">
+          <polygon points="0,240 640,95 1440,190 1440,320 0,320" class="slope-layer-1"></polygon>
+          <polygon points="0,285 880,150 1440,245 1440,320 0,320" class="slope-layer-2"></polygon>
+          <line x1="0" y1="240" x2="640" y2="95" class="slope-stroke-cyan"></line>
+          <line x1="640" y1="95" x2="1440" y2="190" class="slope-stroke-red"></line>
+        </svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow-mono">MODULE V CASE STUDY IMPLEMENTATION // AI EDGE COMPUTING</p>
+          <h1 id="workbench-heading" tabindex="-1">Clinical Edge Inference Workbench</h1>
+          <p class="hero-lead">
+            Three quantized on-premise biomedical edge models running at sub-5&nbsp;ms latency—detecting
+            <strong>ARDS</strong> from pulse oximetry, predicting <strong>Hypotension</strong> 15&nbsp;minutes ahead from arterial pressure trends, and quantifying <strong>Heat Strain</strong> from bio-impedance body composition.
+          </p>
+        </div>
+
+        <!-- Unified Live Edge Matrix (All 3 Nodes at a Glance) -->
+        <div class="hero-triage-strip" aria-label="Live Edge Node Summary">
+          <article class="triage-node" data-case="ards">
+            <div class="node-head">
+              <span class="node-id">CS-01 // PPG-OX</span>
+              <span class="node-badge" id="summary-ards-badge">NORMAL</span>
+            </div>
+            <div class="node-metric" id="summary-ards-val">P/F 448</div>
+            <div class="node-sub" id="summary-ards-sub">SpO2 98% · 3.2 ms</div>
+          </article>
+
+          <article class="triage-node" data-case="hypotension">
+            <div class="node-head">
+              <span class="node-id">CS-02 // NIBP-ART</span>
+              <span class="node-badge" id="summary-hypo-badge">STABLE</span>
+            </div>
+            <div class="node-metric" id="summary-hypo-val">MAP 90</div>
+            <div class="node-sub" id="summary-hypo-sub">Risk 6% · SI 0.63</div>
+          </article>
+
+          <article class="triage-node" data-case="heat">
+            <div class="node-head">
+              <span class="node-id">CS-03 // BIA-SCALE</span>
+              <span class="node-badge" id="summary-heat-badge">SAFE</span>
+            </div>
+            <div class="node-metric" id="summary-heat-val">HI 31.4°C</div>
+            <div class="node-sub" id="summary-heat-sub">TBW 56% · 510 Ω</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABBED WORKBENCH SECTION (Vellum Paper Band with Sloped Top/Bottom) -->
+    <section class="workbench-band">
+      <div class="container">
+        <!-- Accessible Single-Row Tablist with Anchor-Positioned Underline -->
+        <div class="tabs-shell">
+          <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Module V Case Studies">
+            <button type="button" role="tab" id="tab-ards" class="case-tab" aria-selected="true" focusgroupstart>
+              <span class="tab-index">01</span>
+              <span class="tab-label">Pulse Oximeter → ARDS</span>
+              <span class="tab-tag">EdgeOx-1DCNN</span>
+            </button>
+            <button type="button" role="tab" id="tab-hypotension" class="case-tab" aria-selected="false">
+              <span class="tab-index">02</span>
+              <span class="tab-label">BP Monitor → Hypotension</span>
+              <span class="tab-tag">EdgeHemo-LSTM</span>
+            </button>
+            <button type="button" role="tab" id="tab-heat" class="case-tab" aria-selected="false">
+              <span class="tab-index">03</span>
+              <span class="tab-label">Body Scale → Heat Index</span>
+              <span class="tab-tag">EdgeBIA-RF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab Panels Grid Stack (No padding/border/margin on panel elements per hidden=until-found spec) -->
+        <div class="panels-stack">
+          <!-- ==================== CASE STUDY I: ARDS ==================== -->
+          <div role="tabpanel" id="panel-ards" aria-labelledby="tab-ards" class="case-panel">
+            <div class="panel-inner">
+              <div class="panel-header-slope">
+                <div>
+                  <span class="case-kicker">CASE STUDY I // PULMONARY EDGE NODE (MAX30102 PPG)</span>
+                  <h2>Pulse Oximeter to Detect ARDS in Edge Server</h2>
+                </div>
+                <div class="preset-bar" role="group" aria-label="ARDS clinical scenarios">
+                  <button type="button" class="preset-btn active" data-preset="ards-normal">Baseline</button>
+                  <button type="button" class="preset-btn" data-preset="ards-mild">Mild ARDS</button>
+                  <button type="button" class="preset-btn" data-preset="ards-moderate">Moderate ARDS</button>
+                  <button type="button" class="preset-btn" data-preset="ards-severe">Severe ARDS</button>
+                </div>
+              </div>
+
+              <div class="workbench-grid">
+                <!-- Controls Column -->
+                <div class="controls-slab">
+                  <h3 class="slab-title">Sensor Telemetry Inputs</h3>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="ards-spo2">SpO₂ Saturation (%)</label>
+                      <output for="ards-spo2" id="ards-spo2-out" class="mono-val">97.0%</output>
+                    </div>
+                    <input type="range" id="ards-spo2" min="72" max="100" step="0.5" value="97">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="ards-fio2">FiO₂ Inspired Oxygen</label>
+                      <output for="ards-fio2" id="ards-fio2-out" class="mono-val">0.21</output>
+                    </div>
+                    <input type="range" id="ards-fio2" min="0.21" max="1.00" step="0.01" value="0.21">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="ards-rr">Respiratory Rate (bpm)</label>
+                      <output for="ards-rr" id="ards-rr-out" class="mono-val">16</output>
+                    </div>
+                    <input type="range" id="ards-rr" min="10" max="42" step="1" value="16">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="ards-pi">Perfusion Index (%)</label>
+                      <output for="ards-pi" id="ards-pi-out" class="mono-val">3.2%</output>
+                    </div>
+                    <input type="range" id="ards-pi" min="0.2" max="8.0" step="0.1" value="3.2">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="ards-slope">Desaturation Slope (%/min)</label>
+                      <output for="ards-slope" id="ards-slope-out" class="mono-val">-0.05</output>
+                    </div>
+                    <input type="range" id="ards-slope" min="-1.50" max="0.40" step="0.05" value="-0.05">
+                  </div>
+
+                  <div class="edge-spec-box">
+                    <div class="spec-line"><span>Pipeline</span><strong>660nm/940nm PPG → Ellis PaO₂ → Berlin 1D-CNN</strong></div>
+                    <div class="spec-line"><span>Quantization</span><strong>INT8 · 18.4 KB RAM</strong></div>
+                  </div>
+                </div>
+
+                <!-- Visualization & Inference Column -->
+                <div class="viz-slab">
+                  <div class="verdict-banner" id="ards-verdict" data-severity="normal">
+                    <div class="verdict-left">
+                      <span class="verdict-kicker">EDGE SERVER CLASSIFICATION</span>
+                      <div class="verdict-stage" id="ards-stage">NO ARDS (BASELINE)</div>
+                      <p class="verdict-action" id="ards-action">Edge Filter Active: Normal oxygenation; suppressing raw PPG cloud upload</p>
+                    </div>
+                    <div class="verdict-kpis">
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">PaO₂ / FiO₂</span>
+                        <span class="kpi-num" id="ards-pf">448</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">Est. PaO₂</span>
+                        <span class="kpi-num" id="ards-pao2">94.1</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">Confidence</span>
+                        <span class="kpi-num" id="ards-conf">95.4%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="canvas-frame">
+                    <div class="canvas-header">
+                      <span class="canvas-title">BERLIN P/F SLOPE TRAJECTORY &amp; PPG ENVELOPE</span>
+                      <span class="canvas-legend">
+                        <i class="leg-dot leg-cyan"></i> P/F Ratio Slope
+                        <i class="leg-dot leg-amber"></i> Mild (&le;300)
+                        <i class="leg-dot leg-red"></i> Severe (&le;100)
+                      </span>
+                    </div>
+                    <canvas id="canvas-ards" width="760" height="310" aria-label="ARDS P/F ratio slope and PPG waveform chart"></canvas>
+                  </div>
+
+                  <div class="edge-telemetry-strip">
+                    <div class="tele-cell"><span>Edge Latency</span><strong id="ards-latency">2.6 ms</strong></div>
+                    <div class="tele-cell"><span>Uplink Saved</span><strong id="ards-bw">95.8%</strong></div>
+                    <div class="tele-cell"><span>Risk Index</span><strong id="ards-risk">4.2 / 100</strong></div>
+                    <div class="tele-cell"><span>Cloud Offload</span><strong id="ards-offload">LOCAL ONLY</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== CASE STUDY II: HYPOTENSION ==================== -->
+          <div role="tabpanel" id="panel-hypotension" aria-labelledby="tab-hypotension" class="case-panel" hidden="until-found">
+            <div class="panel-inner">
+              <div class="panel-header-slope">
+                <div>
+                  <span class="case-kicker">CASE STUDY II // HEMODYNAMIC EDGE NODE (OSCILLOMETRIC + TONOMETRY)</span>
+                  <h2>Blood Pressure Monitor to Predict Hypotension in Edge Server</h2>
+                </div>
+                <div class="preset-bar" role="group" aria-label="Hypotension clinical scenarios">
+                  <button type="button" class="preset-btn active" data-preset="hypo-stable">Normotensive</button>
+                  <button type="button" class="preset-btn" data-preset="hypo-drift">Pre-Shock Drift</button>
+                  <button type="button" class="preset-btn" data-preset="hypo-imminent">Imminent Drop</button>
+                  <button type="button" class="preset-btn" data-preset="hypo-crisis">Active Crisis</button>
+                </div>
+              </div>
+
+              <div class="workbench-grid">
+                <div class="controls-slab">
+                  <h3 class="slab-title">Hemodynamic Inputs</h3>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="hypo-sbp">Systolic BP — SBP (mmHg)</label>
+                      <output for="hypo-sbp" id="hypo-sbp-out" class="mono-val">118</output>
+                    </div>
+                    <input type="range" id="hypo-sbp" min="65" max="175" step="1" value="118">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="hypo-dbp">Diastolic BP — DBP (mmHg)</label>
+                      <output for="hypo-dbp" id="hypo-dbp-out" class="mono-val">76</output>
+                    </div>
+                    <input type="range" id="hypo-dbp" min="35" max="115" step="1" value="76">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="hypo-hr">Heart Rate (bpm)</label>
+                      <output for="hypo-hr" id="hypo-hr-out" class="mono-val">74</output>
+                    </div>
+                    <input type="range" id="hypo-hr" min="45" max="155" step="1" value="74">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="hypo-slope">MAP Velocity Slope (mmHg/min)</label>
+                      <output for="hypo-slope" id="hypo-slope-out" class="mono-val">-0.20</output>
+                    </div>
+                    <input type="range" id="hypo-slope" min="-3.00" max="1.20" step="0.05" value="-0.20">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="hypo-hrv">HRV RMSSD (ms)</label>
+                      <output for="hypo-hrv" id="hypo-hrv-out" class="mono-val">38</output>
+                    </div>
+                    <input type="range" id="hypo-hrv" min="8" max="85" step="1" value="38">
+                  </div>
+
+                  <div class="edge-spec-box">
+                    <div class="spec-line"><span>Pipeline</span><strong>MAP = DBP + (SBP−DBP)/3 → Kalman-LSTM 15m Cone</strong></div>
+                    <div class="spec-line"><span>Quantization</span><strong>INT8 · 24.6 KB RAM</strong></div>
+                  </div>
+                </div>
+
+                <div class="viz-slab">
+                  <div class="verdict-banner" id="hypo-verdict" data-severity="normal">
+                    <div class="verdict-left">
+                      <span class="verdict-kicker">15-MIN PREDICTIVE EDGE FORECAST</span>
+                      <div class="verdict-stage" id="hypo-stage">HEMODYNAMICALLY STABLE</div>
+                      <p class="verdict-action" id="hypo-action">Edge Telemetry Nominal: Local trend buffering only</p>
+                    </div>
+                    <div class="verdict-kpis">
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">MAP Now</span>
+                        <span class="kpi-num" id="hypo-map">90.0</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">MAP +15m</span>
+                        <span class="kpi-num" id="hypo-proj">87.0</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">Event Prob</span>
+                        <span class="kpi-num" id="hypo-prob">5.8%</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="canvas-frame">
+                    <div class="canvas-header">
+                      <span class="canvas-title">ARTERIAL MAP SLOPE &amp; 15-MINUTE PREDICTIVE CONE</span>
+                      <span class="canvas-legend">
+                        <i class="leg-dot leg-cyan"></i> Observed MAP
+                        <i class="leg-dot leg-amber"></i> 15m Forecast Slope
+                        <i class="leg-dot leg-red"></i> Critical 65 mmHg
+                      </span>
+                    </div>
+                    <canvas id="canvas-hypo" width="760" height="310" aria-label="MAP trend and 15-minute hypotension prediction cone"></canvas>
+                  </div>
+
+                  <div class="edge-telemetry-strip">
+                    <div class="tele-cell"><span>Shock Index</span><strong id="hypo-si">0.63</strong></div>
+                    <div class="tele-cell"><span>Pulse Pressure</span><strong id="hypo-pp">42 mmHg</strong></div>
+                    <div class="tele-cell"><span>ETA to &lt;65</span><strong id="hypo-eta">SAFE</strong></div>
+                    <div class="tele-cell"><span>Edge Latency</span><strong id="hypo-latency">3.3 ms</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== CASE STUDY III: HEAT INDEX ==================== -->
+          <div role="tabpanel" id="panel-heat" aria-labelledby="tab-heat" class="case-panel" hidden="until-found">
+            <div class="panel-inner">
+              <div class="panel-header-slope">
+                <div>
+                  <span class="case-kicker">CASE STUDY III // BIO-IMPEDANCE EDGE NODE (50 kHz BIA + DHT22)</span>
+                  <h2>Body Composition Scale to Detect Heat Index in Edge Server</h2>
+                </div>
+                <div class="preset-bar" role="group" aria-label="Heat strain scenarios">
+                  <button type="button" class="preset-btn active" data-preset="heat-safe">Cool Hydrated</button>
+                  <button type="button" class="preset-btn" data-preset="heat-caution">Humid Caution</button>
+                  <button type="button" class="preset-btn" data-preset="heat-danger">Dehydrated Danger</button>
+                  <button type="button" class="preset-btn" data-preset="heat-stroke">Heat Stroke Risk</button>
+                </div>
+              </div>
+
+              <div class="workbench-grid">
+                <div class="controls-slab">
+                  <h3 class="slab-title">BIA Scale &amp; Microclimate</h3>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="heat-temp">Ambient Temperature (°C)</label>
+                      <output for="heat-temp" id="heat-temp-out" class="mono-val">29.0°C</output>
+                    </div>
+                    <input type="range" id="heat-temp" min="20" max="48" step="0.5" value="29">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="heat-rh">Relative Humidity (%)</label>
+                      <output for="heat-rh" id="heat-rh-out" class="mono-val">55%</output>
+                    </div>
+                    <input type="range" id="heat-rh" min="15" max="98" step="1" value="55">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="heat-tbw">Total Body Water — TBW (%)</label>
+                      <output for="heat-tbw" id="heat-tbw-out" class="mono-val">56.5%</output>
+                    </div>
+                    <input type="range" id="heat-tbw" min="40" max="68" step="0.5" value="56.5">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="heat-bia">BIA Impedance @ 50 kHz (Ω)</label>
+                      <output for="heat-bia" id="heat-bia-out" class="mono-val">505 Ω</output>
+                    </div>
+                    <input type="range" id="heat-bia" min="380" max="760" step="5" value="505">
+                  </div>
+
+                  <div class="control-row">
+                    <div class="control-meta">
+                      <label for="heat-skin">Skin Temperature (°C)</label>
+                      <output for="heat-skin" id="heat-skin-out" class="mono-val">34.1°C</output>
+                    </div>
+                    <input type="range" id="heat-skin" min="31.5" max="40.5" step="0.1" value="34.1">
+                  </div>
+
+                  <div class="edge-spec-box">
+                    <div class="spec-line"><span>Pipeline</span><strong>Rothfusz HI + TBW%/Ω Dehydration Penalty → Thermal RF</strong></div>
+                    <div class="spec-line"><span>Quantization</span><strong>INT8 · 14.2 KB RAM</strong></div>
+                  </div>
+                </div>
+
+                <div class="viz-slab">
+                  <div class="verdict-banner" id="heat-verdict" data-severity="normal">
+                    <div class="verdict-left">
+                      <span class="verdict-kicker">HYDRATION-ADJUSTED HEAT STRAIN</span>
+                      <div class="verdict-stage" id="heat-stage">SAFE THERMAL BASELINE</div>
+                      <p class="verdict-action" id="heat-action">Edge Bio-Impedance Normal: Homeostasis maintained</p>
+                    </div>
+                    <div class="verdict-kpis">
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">Ambient HI</span>
+                        <span class="kpi-num" id="heat-hi">30.1°C</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">BIA Penalty</span>
+                        <span class="kpi-num" id="heat-pen">+0.0°C</span>
+                      </div>
+                      <div class="kpi-box">
+                        <span class="kpi-lbl">Adj. Strain</span>
+                        <span class="kpi-num" id="heat-adj">30.1°C</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="canvas-frame">
+                    <div class="canvas-header">
+                      <span class="canvas-title">ROTHFUSZ HEAT INDEX &amp; BIA HYDRATION-STRAIN SLOPE CURVE</span>
+                      <span class="canvas-legend">
+                        <i class="leg-dot leg-cyan"></i> Ambient HI Slope
+                        <i class="leg-dot leg-amber"></i> BIA-Adjusted Strain
+                        <i class="leg-dot leg-red"></i> Danger &ge;39°C
+                      </span>
+                    </div>
+                    <canvas id="canvas-heat" width="760" height="310" aria-label="Heat index and hydration strain curve chart"></canvas>
+                  </div>
+
+                  <div class="edge-telemetry-strip">
+                    <div class="tele-cell"><span>Hydration State</span><strong id="heat-hydro">Euhydrated</strong></div>
+                    <div class="tele-cell"><span>50kHz Reactance</span><strong id="heat-ohm">505 Ω</strong></div>
+                    <div class="tele-cell"><span>Uplink Saved</span><strong id="heat-bw">96.2%</strong></div>
+                    <div class="tele-cell"><span>Edge Latency</span><strong id="heat-latency">2.1 ms</strong></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDGE ARCHITECTURE & PACKET LOG BAND (Dark Obsidian with Sloped Cut) -->
+    <section class="arch-band">
+      <div class="container">
+        <div class="arch-header">
+          <div>
+            <p class="eyebrow-mono">UNIFIED EDGE SERVER ARCHITECTURE</p>
+            <h2>Edge Telemetry Matrix &amp; Live Inference Log</h2>
+          </div>
+          <p class="arch-note">
+            Each sensor node runs local preprocessing and INT8 inference on the Edge Server before deciding whether to suppress packets locally or emit an urgent clinical alert.
+          </p>
+        </div>
+
+        <div class="arch-split">
+          <div class="table-wrap">
+            <table class="bench-table">
+              <caption>Comparison of the three Module V Edge AI case study pipelines</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Case Study</th>
+                  <th scope="col">Edge Sensor</th>
+                  <th scope="col">AI Model</th>
+                  <th scope="col">Key Formula / Criterion</th>
+                  <th scope="col">Footprint</th>
+                  <th scope="col">Latency</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">I. ARDS Detection</th>
+                  <td>Pulse Oximeter (PPG)</td>
+                  <td>EdgeOx 1D-CNN</td>
+                  <td>Berlin P/F &le; 300/200/100 + &Delta;SpO₂ slope</td>
+                  <td>18.4 KB</td>
+                  <td>~2.6 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">II. Hypotension</th>
+                  <td>BP Cuff / Tonometry</td>
+                  <td>EdgeHemo Tiny-LSTM</td>
+                  <td>MAP &lt; 65 mmHg + Shock Index (HR/SBP)</td>
+                  <td>24.6 KB</td>
+                  <td>~3.3 ms</td>
+                </tr>
+                <tr>
+                  <th scope="row">III. Heat Index</th>
+                  <td>50 kHz BIA Scale + DHT22</td>
+                  <td>EdgeBIA Thermal RF</td>
+                  <td>Rothfusz HI + TBW%/Impedance penalty</td>
+                  <td>14.2 KB</td>
+                  <td>~2.1 ms</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="packet-console" aria-label="Edge Server Packet Stream">
+            <div class="console-bar">
+              <span>EDGE_GATEWAY // MQTT-TO-INFERENCE STREAM</span>
+              <button type="button" class="btn-mini" id="btn-clear-log">CLEAR</button>
+            </div>
+            <ul class="packet-list" id="packet-log"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>23CIT73 — AI Edge Computing · Module V Case Studies I, II &amp; III</span>
+      <span>Standalone Browser Edge Runtime + Python Server (`edge_server.py`)</span>
+    </div>
+  </footer>
+
+  <!-- Single centralized polite live region for accessibility -->
+  <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="edge-models.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
